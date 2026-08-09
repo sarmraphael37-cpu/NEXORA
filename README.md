@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NEXORA — AI-Powered Premium E-Commerce Marketplace
 
-## Getting Started
+> A smarter way to discover, compare, and buy products online.
 
-First, run the development server:
+NEXORA is a production-oriented, multi-vendor e-commerce marketplace with a
+premium customer storefront, a professional seller portal, an enterprise admin
+control center, and an AI intelligence layer grounded in real platform data.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Stack
+
+- **Frontend:** Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind CSS v4, shadcn/ui (Base UI), Framer Motion, React Hook Form, Zod, TanStack Query
+- **Backend:** Supabase (PostgreSQL, Auth, Storage, Realtime), Row Level Security, server-side services
+- **Payments:** Provider abstraction (Flutterwave / Stripe ready), secure webhooks, no fake confirmations
+- **AI:** Server-side integration only — API keys never reach the browser
+- **Deployment:** Vercel
+
+## Project structure
+
+```
+src/
+├── app/            # App Router pages & route groups (storefront, seller, admin)
+├── components/     # Reusable UI (shadcn) + layout + shared components
+├── features/       # Feature-scoped modules (auth, products, cart, checkout, orders, sellers, admin, ai)
+├── lib/            # supabase clients, security, payments, ai, format, errors
+├── services/       # Business logic service layer
+├── schemas/        # Zod validation schemas
+├── types/          # Domain + database types
+├── hooks/          # Shared React hooks
+├── utils/          # Pure utility functions
+├── config/         # Environment + site configuration
+└── providers/      # React providers (theme, query)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Getting started
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Prerequisites: Node.js ≥ 20.9, npm.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+cp .env.example .env.local   # then fill in values
+npm run dev
+```
 
-## Learn More
+Open http://localhost:3000.
 
-To learn more about Next.js, take a look at the following resources:
+### Environment
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Copy `.env.example` to `.env.local` and configure:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Variable | Required | Notes |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | yes | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | yes | Public anon key |
+| `SUPABASE_SERVICE_ROLE_KEY` | yes (server) | **Server only — never expose** |
+| `AI_API_KEY` | for AI | Server only |
+| `PAYMENT_PUBLIC_KEY` / `PAYMENT_SECRET_KEY` | for payments | Server only |
 
-## Deploy on Vercel
+See [ENVIRONMENT.md](./ENVIRONMENT.md).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Scripts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Script | Purpose |
+| --- | --- |
+| `npm run dev` | Start dev server (Turbopack) |
+| `npm run build` | Production build |
+| `npm run start` | Start production server |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript check (`tsc --noEmit`) |
+| `npm run check` | Lint + typecheck |
+| `npm test` | Run tests (watch) |
+| `npm run test:run` | Run tests once |
+
+## Roles
+
+`CUSTOMER`, `SELLER`, `ADMIN`, `SUPER_ADMIN` — authorization is enforced at
+three layers: frontend guards, server-side authorization, and PostgreSQL RLS.
+
+## Documentation
+
+- [ARCHITECTURE.md](./ARCHITECTURE.md) — system design and decisions
+- [DATABASE.md](./DATABASE.md) — schema, migrations, RLS
+- [SECURITY.md](./SECURITY.md) — security model
+- [AI.md](./AI.md) — AI capabilities and grounding
+- [PAYMENTS.md](./PAYMENTS.md) — payment architecture and webhooks
+- [TESTING.md](./TESTING.md) — test strategy
+- [DEPLOYMENT.md](./DEPLOYMENT.md) — production deployment to Vercel
+- [ENVIRONMENT.md](./ENVIRONMENT.md) — environment variables
+
+## License
+
+Proprietary. © NEXORA Technologies.
